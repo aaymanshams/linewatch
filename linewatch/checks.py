@@ -59,7 +59,10 @@ RELEASES = """releases AS (
                OVER (PARTITION BY model ORDER BY approved_from) AS until
     FROM software_releases)"""  # fmt: skip
 
-EVENTS = "FROM station_events e JOIN units u USING (unit_id, serial)"
+# Join on unit_id only. Joining on serial as well gives the same rows, but the planner treats the two
+# as independent, expects 6 rows instead of a million, and picks a plan that times out.
+EVENTS = """FROM station_events e
+JOIN (SELECT unit_id, model, line_id, assembled_at, build_date FROM units) u USING (unit_id)"""
 
 
 def _source(kind: str, s: Scope) -> tuple[str, str, str, str]:

@@ -79,3 +79,15 @@ random week looked like a drift.
 extra findings, not only on missing ones.
 
 **Fix:** The last 3 days must also fail at twice the station's usual rate.
+
+## 8. A check that passed every test and timed out on the real dataset
+
+**What went wrong:** The test-limit check joined events to units on `unit_id` and `serial`. Both
+columns always agree, so the second one adds nothing, but the Postgres planner multiplies their
+selectivity as if they were independent. It expected 6 rows, got 1.2 million, and the query hit the
+10 second timeout. On the 30,000-unit test data it was fast enough that nobody would notice.
+
+**How it was caught:** Timing every check on the full 200,000 units, then reading `EXPLAIN ANALYZE`
+(estimated 6 rows, actual 1,191,199).
+
+**Fix:** Join on `unit_id` only.

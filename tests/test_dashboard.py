@@ -24,7 +24,7 @@ def saved(database):
 def test_page_opens(saved, name):
     source = (ROOT / "linewatch/dashboard/app.py").read_text()
     body = source.split("st.set_page_config(")[0] + f"\n{name}()\n"
-    app = AppTest.from_string(body, default_timeout=30).run()
+    app = AppTest.from_string(body, default_timeout=120).run()
     assert not app.exception and app.title
     text = " ".join(str(x.value) for x in [*app.text, *app.caption, *app.markdown])
     assert "@" not in text

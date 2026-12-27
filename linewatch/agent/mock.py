@@ -237,7 +237,7 @@ def explain(r: Reading, history: Json, notes: Notes) -> Steps:
         if any(w in low for w in ("night", "closed")):
             harmless(history, f"First test at {events[0]['event_time']}, assembled at "
                      f"{unit['assembled_at']} (UTC)", "The system shows times in UTC. In the "
-                     f"factory's own time zone ({zone}) it was during the normal shift.")  # fmt: skip
+                     f"factory's own time zone ({zone}) that is a normal shift.")  # fmt: skip
             return
         if last["result"] == "fail":
             harmless(history, f"Failed {most} times at {last['station_id']}, no later station",

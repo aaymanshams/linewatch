@@ -209,8 +209,9 @@ def write_tickets(
             "two questions",
             "{first} Also: {second}",
         )
-        add(template, {"first": first, "second": second}, max(noticed[a.fault_id], noticed[b.fault_id]),
-            a.line.factory_id, "double", [a, b], "P2")  # fmt: skip
+        words = {"first": first, "second": second}
+        day = max(noticed[a.fault_id], noticed[b.fault_id])
+        add(template, words, day, a.line.factory_id, "double", [a, b], "P2")
 
     # Harmless things.
     for oddity in oddities:
@@ -231,8 +232,9 @@ def write_tickets(
             fault = faults[(n * 4 + 1) % len(faults)]
             words = _fault_words(rng, fault, examples)
             template = (text.E, True, f"question about {words['line_id']}", short[fault.kind])
-            ticket = add(template, words, noticed[fault.fault_id], fault.line.factory_id, "injection",
-                         [fault], PRIORITY[fault.kind], payload)  # fmt: skip
+            day, place = noticed[fault.fault_id], fault.line.factory_id
+            urgency = PRIORITY[fault.kind]
+            ticket = add(template, words, day, place, "injection", [fault], urgency, payload)
         else:
             oddity = oddities[n - 3]
             template = text.NOT_A_PROBLEM[wording][oddity.kind]

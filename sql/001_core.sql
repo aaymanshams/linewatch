@@ -270,12 +270,13 @@ COMMENT ON TABLE core.investigation_steps IS 'Every tool call an investigation m
 CREATE TABLE core.recurring_issues (
     kind         text NOT NULL,
     factory_id   text NOT NULL,
-    week_start   date NOT NULL,
+    first_day    date NOT NULL,
+    last_day     date NOT NULL,
     tickets      int NOT NULL,
     stations     int NOT NULL,
     units        int NOT NULL,
     ticket_ids   text[] NOT NULL,
     summary      text NOT NULL,
-    PRIMARY KEY (kind, factory_id, week_start)
+    PRIMARY KEY (kind, factory_id)
 );
-COMMENT ON TABLE core.recurring_issues IS 'Failure modes seen in several tickets or several places, per factory and week.';
+COMMENT ON TABLE core.recurring_issues IS 'Failure modes seen in several tickets or at several stations, per factory. Rebuilt by the pattern job.';

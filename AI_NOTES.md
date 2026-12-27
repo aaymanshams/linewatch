@@ -48,3 +48,34 @@ handled for scrapped units but not for this one.
 Then a minimum dataset size of 15,000 (still crashed for one seed). The real mistake was picking one
 day in advance and hoping it had such a unit. Now the first matching unit from any fault-free day
 is used, which is also less code.
+
+## 5. A test that expected the wrong thing from GRANT
+
+**What went wrong:** The safety test said every write must raise an error when sent straight to
+Postgres as the agent. `GRANT ALL ON units TO PUBLIC` did not raise: Postgres only prints a warning
+when the user has nothing to grant. The database was safe, but the test's idea of "safe" was wrong.
+
+**How it was caught:** That one test case failed.
+
+**Fix:** For GRANT the test runs the statement, and another test checks that the agent and PUBLIC
+still have SELECT on the views and nothing else.
+
+## 6. A tool that could not use its own extension
+
+**What went wrong:** `similar_tickets` needs the `pg_trgm` extension. It was installed in the
+`public` schema, and a later file removed all rights on `public` for safety, so the tool failed.
+
+**How it was caught:** The test that calls every tool as the agent login.
+
+**Fix:** The extension is installed in the `ro` schema, which the agent can use.
+
+## 7. The slow-drift check raised a false alarm on the smallest line
+
+**What went wrong:** The check looked only at the slope of the daily pass rate over 7 days. In the
+small test dataset one Brno line tests about 90 units a day, so its rate jumps around, and one
+random week looked like a drift.
+
+**How it was caught:** `test_checks.py` compares each check with the answer key and also fails on
+extra findings, not only on missing ones.
+
+**Fix:** The last 3 days must also fail at twice the station's usual rate.

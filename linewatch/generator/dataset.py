@@ -19,7 +19,7 @@ MIN_UNITS = 15_000
 
 
 class Dataset:
-    """Iterate over `days()` first; after that `activations`, `tickets` and `faults` are complete."""
+    """Iterate over `days()` first. After that, activations, tickets and faults are complete."""
 
     def __init__(self, seed: int, units: int, wording: str) -> None:
         if units < MIN_UNITS:

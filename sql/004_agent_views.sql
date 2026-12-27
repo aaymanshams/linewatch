@@ -2,6 +2,8 @@
 -- The login lw_agent gets SELECT on these views and nothing else.
 
 CREATE SCHEMA ro;
+-- Text similarity for similar_tickets. In "ro" because the agent cannot use other schemas.
+CREATE EXTENSION pg_trgm SCHEMA ro;
 
 CREATE VIEW ro.factories AS SELECT * FROM core.factories;
 CREATE VIEW ro.lines AS SELECT * FROM core.lines;

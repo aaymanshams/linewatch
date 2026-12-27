@@ -1,7 +1,6 @@
 -- Base tables. Everything here is owned by the platform team.
 -- The agent never reads this schema directly; it reads the masked views in schema "ro".
 
-CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE SCHEMA core;
 
 -- ---------------------------------------------------------------- places

@@ -104,3 +104,17 @@ ticket showed the data was wrong, not the investigator.
 
 **Fix:** Customer tickets now arrive 5 to 9 days later, and tickets about a shared credential are
 dated after the first failed activation. The fix was made before the held-out set was ever scored.
+
+## 10. The mock investigator looked finished at 100% and was not
+
+**What went wrong:** The keyword rules of the mock provider scored 50 of 50 on the dev tickets. On
+the held-out tickets, which describe the same faults in other words, they scored 16 of 50. That is
+no better than the baseline, a fixed checklist that never reads the ticket (17 of 50). Several
+wrong answers were also confident: the rules said "not a real problem" with confidence 0.75 to 0.8.
+
+**How it was caught:** The held-out set existed for this reason, and the rules were committed before
+it was scored. A second check, new data with the dev wording, gave 50 of 50, so the wording is the
+cause and not the data.
+
+**Fix:** None on purpose. Adding the missing words now would mean tuning on the test set and would
+make the published number meaningless. The README reports 32%.

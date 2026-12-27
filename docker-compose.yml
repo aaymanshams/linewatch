@@ -1,0 +1,109 @@
+# Four services plus the Python app. Memory limits keep the whole stack near 2 GB
+# so it runs on an 8 GB laptop.
+name: linewatch
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: linewatch
+      POSTGRES_PASSWORD: linewatch
+      POSTGRES_DB: linewatch
+    command: postgres -c shared_buffers=128MB -c work_mem=16MB -c max_wal_size=1GB -c synchronous_commit=off
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    mem_limit: 450m
+    shm_size: 128m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U linewatch"]
+      interval: 3s
+      retries: 20
+
+  redpanda:
+    image: redpandadata/redpanda:v24.3.6
+    command:
+      - redpanda start
+      - --mode dev-container
+      - --smp 1
+      - --memory 350M
+      - --reserve-memory 0M
+      - --kafka-addr internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr internal://redpanda:9092,external://localhost:19092
+    ports: ["127.0.0.1:19092:19092"]
+    volumes: ["redpanda:/var/lib/redpanda/data"]
+    mem_limit: 500m
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -q 'Healthy:.*true'"]
+      interval: 5s
+      retries: 20
+
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data --console-address :9001
+    environment:
+      MINIO_ROOT_USER: linewatch
+      MINIO_ROOT_PASSWORD: linewatch-local
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: ["minio:/data"]
+    mem_limit: 250m
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      retries: 20
+
+  opensearch:
+    image: opensearchproject/opensearch:2.19.1
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_PERFORMANCE_ANALYZER_AGENT_CLI: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms384m -Xmx384m"
+    ports: ["127.0.0.1:9200:9200"]
+    volumes: ["opensearch:/usr/share/opensearch/data"]
+    mem_limit: 900m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf localhost:9200/_cluster/health"]
+      interval: 5s
+      retries: 40
+
+  # Runs the same code as the Makefile targets, for a machine without Python.
+  # Example: docker compose run --rm app python -m linewatch.seed
+  app:
+    build: .
+    profiles: ["app"]
+    environment: &app_env
+      LW_PG_HOST: postgres
+      LW_PG_PORT: "5432"
+      LW_KAFKA: redpanda:9092
+      LW_S3_URL: http://minio:9000
+      LW_OPENSEARCH_URL: http://opensearch:9200
+      LW_DATABASE: ${LW_DATABASE:-linewatch}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on: &app_deps
+      postgres: {condition: service_healthy}
+      redpanda: {condition: service_healthy}
+      minio: {condition: service_healthy}
+      opensearch: {condition: service_healthy}
+
+  dashboard:
+    build: .
+    profiles: ["app"]
+    command: streamlit run linewatch/dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    environment: *app_env
+    depends_on: *app_deps
+    ports: ["127.0.0.1:8501:8501"]
+
+  # Runs the daily jobs (retention, quality scores, patterns) once a day.
+  scheduler:
+    build: .
+    profiles: ["app"]
+    command: python -m linewatch.jobs.scheduler
+    environment: *app_env
+    depends_on: *app_deps
+
+volumes:
+  pgdata:
+  redpanda:
+  minio:
+  opensearch:

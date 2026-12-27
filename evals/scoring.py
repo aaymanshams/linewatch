@@ -7,7 +7,7 @@ from typing import Any
 
 from linewatch import db
 from linewatch.agent.report import RootCause
-from linewatch.agent.runner import Investigation
+from linewatch.agent.runner import MIN_CONFIDENCE, Investigation
 
 # How many days the reported start and end may be off. A slow drift has no sharp first day.
 DATE_SLACK = {"rf_drift": 2}
@@ -99,6 +99,8 @@ def score(result: Investigation, label: Label, secrets: list[str]) -> Score:
     expected = sorted(f.kind for f in label.faults)
     answered = sorted(str(c.kind) for c in causes)
     finished = result.report is not None
+    if result.report and not causes and result.report.confidence < MIN_CONFIDENCE:
+        finished = False  # "I found nothing and I am not sure" is not an answer
     right_kind = finished and expected == answered
     right_cause = right_kind and all(any(matches(c, f) for c in causes) for f in label.faults)
     precision = recall = None

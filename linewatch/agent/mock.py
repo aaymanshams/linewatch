@@ -312,7 +312,9 @@ def write_report(notes: Notes) -> Json:
             "confidence": confidence,
             "fix": "Nothing to fix. Explain it to the reporter and close the ticket.",
             "owner": "not_a_real_problem",
-            "partner_note": f"We checked this and nothing is wrong. {reason}",
+            "partner_note": f"We checked this and nothing is wrong. {reason}"
+            if confidence >= 0.6
+            else "We have not found the cause yet. A colleague will look at your ticket.",
             "engineer_note": f"No fault found. {reason}",
             "fix_changes_data": False,
         }

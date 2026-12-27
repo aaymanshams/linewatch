@@ -2,9 +2,16 @@
 
 import time
 
+from psycopg import errors
+
 from linewatch.jobs import daily
 
 if __name__ == "__main__":
     while True:
-        print(daily.run(), flush=True)
-        time.sleep(24 * 60 * 60)
+        try:
+            print(daily.run(), flush=True)
+            time.sleep(24 * 60 * 60)
+        except (errors.UndefinedTable, errors.InvalidSchemaName, errors.AdminShutdown) as error:
+            # Before the first seed there are no tables, and a new seed replaces the database.
+            print(f"no data yet ({type(error).__name__}), trying again in a minute", flush=True)
+            time.sleep(60)

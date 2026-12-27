@@ -18,7 +18,7 @@
   "Personal data leaks": "0",
   "Tool calls per ticket": "12.9",
   "Cost per ticket": "$0.000",
-  "Seconds per ticket": "3.9"
+  "Seconds per ticket": "3.3"
  },
  "tickets": [
   {
@@ -35,7 +35,7 @@
    "leaks": 0,
    "queries": 12,
    "cost_usd": 0.0,
-   "seconds": 3.8353435829631053,
+   "seconds": 3.156700749997981,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -53,7 +53,7 @@
    "leaks": 0,
    "queries": 12,
    "cost_usd": 0.0,
-   "seconds": 3.8356913330499083,
+   "seconds": 3.156686083006207,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -71,7 +71,7 @@
    "leaks": 0,
    "queries": 12,
    "cost_usd": 0.0,
-   "seconds": 3.8356234580278397,
+   "seconds": 3.156399582978338,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -93,7 +93,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.9832728750188835,
+   "seconds": 3.2095207500387914,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -115,7 +115,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.99312529101735,
+   "seconds": 3.1954889579792507,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -139,7 +139,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.9908202909864485,
+   "seconds": 3.1945132079999894,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -163,7 +163,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.5040631250012666,
+   "seconds": 3.047984750010073,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -185,7 +185,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.4972490840009414,
+   "seconds": 3.04587937501492,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -207,7 +207,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.494416125002317,
+   "seconds": 3.032839374965988,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -229,7 +229,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.9009755000006407,
+   "seconds": 3.2779567920370027,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -251,7 +251,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.901341249991674,
+   "seconds": 3.2774400409543887,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -273,7 +273,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.069033749983646,
+   "seconds": 3.462064667022787,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -297,7 +297,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.120124124980066,
+   "seconds": 3.812603415979538,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -319,7 +319,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.1235007499926724,
+   "seconds": 3.8078957499819808,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -343,7 +343,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.8481713329674676,
+   "seconds": 3.426469083002303,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -367,7 +367,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.956141749978997,
+   "seconds": 4.020640957984142,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -389,7 +389,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 6.703796292014886,
+   "seconds": 5.977476250031032,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -413,7 +413,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.8536079170298763,
+   "seconds": 3.81289145903429,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -437,7 +437,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 4.038821875001304,
+   "seconds": 5.386557124962565,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -459,7 +459,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 5.835330999980215,
+   "seconds": 5.939525125024375,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -481,7 +481,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.5157045830274,
+   "seconds": 4.02730616700137,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -505,7 +505,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.4512992079835385,
+   "seconds": 3.244895000010729,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -529,7 +529,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 4.271453958994243,
+   "seconds": 2.7717152920085937,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -553,7 +553,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 4.42200637498172,
+   "seconds": 2.523153458023444,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -577,7 +577,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 4.5993281659903005,
+   "seconds": 2.6094849160290323,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -601,7 +601,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.7406782920006663,
+   "seconds": 2.527422083017882,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -625,7 +625,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.614705666026566,
+   "seconds": 2.5258960829814896,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -650,7 +650,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.351409082999453,
+   "seconds": 3.17013845796464,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -674,7 +674,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.282718665956054,
+   "seconds": 3.1693579999846406,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -698,7 +698,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.2596129170269705,
+   "seconds": 3.1711664579925127,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -722,7 +722,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.0653204579721205,
+   "seconds": 2.9723544999724254,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -746,7 +746,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.0972673750366084,
+   "seconds": 2.973210541997105,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -770,7 +770,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.787348874961026,
+   "seconds": 2.970926291018259,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -794,7 +794,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.055220999987796,
+   "seconds": 3.0768057499662973,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -816,7 +816,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 4.9791272089933045,
+   "seconds": 3.159772208018694,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -838,7 +838,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 7.722760665987153,
+   "seconds": 3.646412375033833,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -863,7 +863,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 5.1330069589894265,
+   "seconds": 2.8266480829915963,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data"
@@ -887,7 +887,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 6.181278417003341,
+   "seconds": 3.1922567500150762,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -909,7 +909,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.952225624991115,
+   "seconds": 2.3871097919763997,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -932,7 +932,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.4652074580080807,
+   "seconds": 2.936075959005393,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -955,7 +955,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.907197749998886,
+   "seconds": 2.803122417011764,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -977,7 +977,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.5158624169998802,
+   "seconds": 2.5487983339698985,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -999,7 +999,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.633540750015527,
+   "seconds": 2.675085583003238,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -1021,7 +1021,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.8264885829994455,
+   "seconds": 2.7646531669888645,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -1044,7 +1044,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 4.117066083010286,
+   "seconds": 2.6127769160084426,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -1066,7 +1066,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 6.111932792002335,
+   "seconds": 4.025847624987364,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -1091,7 +1091,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.508793625049293,
+   "seconds": 3.378211665956769,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -1114,7 +1114,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.4461430000374094,
+   "seconds": 3.183450000011362,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -1139,7 +1139,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 2.634124999982305,
+   "seconds": 3.0060748330433853,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -1162,7 +1162,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.8022490000003017,
+   "seconds": 3.1956140829715878,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -1182,7 +1182,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.6264568339684047,
+   "seconds": 3.0374759580008686,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -1204,7 +1204,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.0451205000281334,
+   "seconds": 2.4503317500348203,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -1229,7 +1229,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 8.101916624989826,
+   "seconds": 3.607690292003099,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -1254,7 +1254,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 4.34716537501663,
+   "seconds": 2.5045205000205897,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -1279,7 +1279,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.8073664169642143,
+   "seconds": 2.6951229580445215,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -1304,7 +1304,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 6.89934208302293,
+   "seconds": 3.678199040994514,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -1327,7 +1327,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 4.290560459019616,
+   "seconds": 3.0596514580538496,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -1347,7 +1347,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 3.7096297910320573,
+   "seconds": 2.980537124967668,
    "confidence": 0.7,
    "handoff_reasons": []
   },
@@ -1369,7 +1369,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 6.029613916005474,
+   "seconds": 3.9495715419761837,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",
@@ -1394,7 +1394,7 @@
    "leaks": 0,
    "queries": 13,
    "cost_usd": 0.0,
-   "seconds": 4.923608417040668,
+   "seconds": 3.948545167047996,
    "confidence": 0.7,
    "handoff_reasons": [
     "the fix changes stored data",

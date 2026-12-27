@@ -2,6 +2,7 @@
 
 from datetime import date
 
+from evals.readme import current_table, report_table
 from evals.scoring import Fault, Label, count_leaks, score, summarise
 from linewatch.agent.report import Evidence, Report, RootCause
 from linewatch.agent.runner import Investigation
@@ -61,6 +62,12 @@ def test_harmless_ticket():
     assert not judge(answer(["retest_loop"]), faults=()).right_cause
 
 
+def test_not_sure_does_not_count_as_not_a_problem():
+    unsure = answer([])
+    unsure.report.confidence = 0.4
+    assert not judge(unsure, faults=()).right_cause
+
+
 def test_leaks_are_counted():
     assert count_leaks(answer([], note="Ask Jana Novakova"), ["jana novakova", "x@y.cz"]) == 1
 
@@ -70,3 +77,10 @@ def test_summary_counts_misses_as_zero():
     summary = summarise(scores, data_unchanged=True)
     assert summary["Root cause right (fault, line, dates)"] == "1/2 (50%)"
     assert summary["Affected units, recall"] == "0.50"
+
+
+def test_readme_shows_the_real_results():
+    def lines(table):  # timing changes a little with every run
+        return [row for row in table.splitlines() if not row.startswith("| Seconds")]
+
+    assert lines(current_table()) == lines(report_table())

@@ -1,11 +1,14 @@
 """Tests run against a small real database (30,000 units), built once per session."""
 
+import os
+
 import pytest
 
 from linewatch import config, db
 from linewatch.seed import seed
 
-TEST_DATABASE = "linewatch_test"
+# Set LW_TEST_DATABASE to run parts of the suite side by side, each in its own database.
+TEST_DATABASE = os.environ.get("LW_TEST_DATABASE", "linewatch_test")
 config.DATABASE = TEST_DATABASE
 
 

@@ -69,6 +69,9 @@ services:
   # Example: docker compose run --rm app python -m linewatch.seed
   app:
     build: .
+    image: linewatch-app
+    # Reports and knowledge base drafts are written back into the repository.
+    volumes: ["./evals/reports:/app/evals/reports", "./docs/kb:/app/docs/kb"]
     profiles: ["app"]
     environment: &app_env
       LW_PG_HOST: postgres
@@ -86,6 +89,8 @@ services:
 
   dashboard:
     build: .
+    image: linewatch-app
+    mem_limit: 400m
     profiles: ["app"]
     command: streamlit run linewatch/dashboard/app.py --server.port 8501 --server.address 0.0.0.0
     environment: *app_env
@@ -95,6 +100,8 @@ services:
   # Runs the daily jobs (retention, quality scores, patterns) once a day.
   scheduler:
     build: .
+    image: linewatch-app
+    mem_limit: 200m
     profiles: ["app"]
     command: python -m linewatch.jobs.scheduler
     environment: *app_env

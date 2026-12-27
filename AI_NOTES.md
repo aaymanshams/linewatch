@@ -118,3 +118,26 @@ cause and not the data.
 
 **Fix:** None on purpose. Adding the missing words now would mean tuning on the test set and would
 make the published number meaningless. The README reports 32%.
+
+## 11. Three wrong numbers in the first README
+
+**What went wrong:** The README was written from memory in three places. It said nine confident wrong
+answers (there are ten), one stream partition (there are three), and a runner of about 200 lines
+(it is about 300).
+
+**How it was caught:** A short script compared the claims with the eval report and the code before
+the README was committed.
+
+**Fix:** Corrected. The eval table in the README is copied from the report file by a script, and a
+test fails if the two differ.
+
+## 12. The scorer gave points for "I don't know"
+
+**What went wrong:** When the mock finds nothing, it reports "not a real problem" with confidence
+0.40 and asks for a person. The scorer counted that as a correct "not a real problem", so the mock
+got 10 of 10. The note for the factory partner also said "nothing is wrong" in this case.
+
+**How it was caught:** Reading the full output of ticket T051 while writing the acceptance tests.
+
+**Fix:** An answer without a cause and below the confidence threshold no longer counts as right.
+This made the published scores lower. The note now says that the cause has not been found yet.

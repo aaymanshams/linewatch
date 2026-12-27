@@ -83,10 +83,10 @@ def write_reports(provider: str, scores: list[Score], summary: dict[str, str], n
         path = REPORTS / f"{name}-{key}.json"
         if path.exists():
             runs[key] = json.loads(path.read_text())
-    titles = [COLUMNS[k] + (f" ({runs[k]['model']})" if k == "anthropic" else "") for k in runs]
-    lines = ["| | " + " | ".join(titles) + " |", "|---" * (len(runs) + 1) + "|"]
+    titles = [COLUMNS[k] for k in COLUMNS]
+    lines = ["| | " + " | ".join(titles) + " |", "|---" * (len(titles) + 1) + "|"]
     for metric in summary:
-        cells = [runs[k]["summary"].get(metric, "-") for k in runs]
+        cells = [runs[k]["summary"].get(metric, "-") if k in runs else "not run" for k in COLUMNS]
         lines.append(f"| {metric} | " + " | ".join(cells) + " |")
     (REPORTS / f"{name}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
@@ -104,8 +104,9 @@ def main() -> None:
     args = parser.parse_args()
 
     labels = load_labels(config.DATABASE)
-    if args.limit:
+    if args.limit:  # a partial run gets its own report, so it cannot pass for a full one
         labels = labels[: args.limit]
+        args.name += f"-first{args.limit}"
     before = fingerprint(config.DATABASE)
     started = time.monotonic()
     results = asyncio.run(run_all(args.provider, [x.ticket_id for x in labels], args.max_total_usd))

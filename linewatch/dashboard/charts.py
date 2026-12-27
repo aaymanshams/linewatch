@@ -24,7 +24,8 @@ def _style(chart: Chart, height: int) -> Chart:
 def bars(data: pd.DataFrame, category: str, value: str, order: list[str]) -> Chart:
     """Horizontal bars, one color, value written at the end of each bar."""
     y = alt.Y(f"{category}:N", sort=order, title=None)
-    x = alt.X(f"{value}:Q", title=None, axis=None)
+    room = alt.Scale(domain=[0, float(data[value].max()) * 1.2 or 1])  # for the labels
+    x = alt.X(f"{value}:Q", title=None, axis=None, scale=room)
     base = alt.Chart(data).encode(y=y, x=x, tooltip=list(data.columns))
     marks = base.mark_bar(color=BLUE, height=16, cornerRadiusEnd=4)
     labels = base.mark_text(align="left", dx=5, color=MUTED).encode(text=f"{value}:Q")

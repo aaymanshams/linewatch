@@ -4,6 +4,8 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Any
 
+from opensearchpy.exceptions import OpenSearchException
+
 from linewatch import config, db
 from linewatch.ingest.log_store import search_client
 from linewatch.mcp_server.guard import ALLOWED_TABLES, QueryRejected, check
@@ -97,15 +99,16 @@ def search_logs(text: str, station: str = "", date_from: str = "", date_to: str 
         if date_to:
             limits["lt"] = f"{date.fromisoformat(date_to)}||+1d"
         must.append({"range": {"at": limits}})
-    found = search_client().search(
-        index=config.log_index(),
-        body={
-            "query": {"bool": {"filter": must}},
-            "sort": [{"at": "asc"}],
-            "size": 40,
-            "track_total_hits": True,
-        },
-    )
+    body = {
+        "query": {"bool": {"filter": must}},
+        "sort": [{"at": "asc"}],
+        "size": 40,
+        "track_total_hits": True,
+    }
+    try:
+        found = search_client().search(index=config.log_index(), body=body)
+    except OpenSearchException as error:
+        raise ValueError(f"log search is not available ({type(error).__name__})") from None
     lines = [
         {k: hit["_source"][k] for k in ("at", "station_id", "level", "component", "message")}
         for hit in found["hits"]["hits"]

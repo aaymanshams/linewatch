@@ -20,7 +20,7 @@ READ_ONLY = ToolAnnotations(read_only_hint=True)
 server = MCPServer(
     "linewatch",
     instructions="Read-only access to the factory data platform. No tool can change data.",
-    log_level="WARNING",
+    log_level="ERROR",
 )
 
 

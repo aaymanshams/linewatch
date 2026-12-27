@@ -33,7 +33,7 @@ class Dataset:
         self.activations: list[Activation] = []
         self.tickets: list[tickets.Ticket] = []
         self.maintenance: list[tuple[int, str, datetime, datetime, str]] = []
-        self._examples: dict[str, str] = {}
+        self._examples: dict[str, tuple[str, date]] = {}
         self._active_credentials: set[str] = set()
         self._oddities: list[tickets.OddityExample] = []
         self._first_pass: dict[tuple[str, date, str], float] = {}
@@ -166,7 +166,7 @@ class Dataset:
             self._active_credentials.add(unit.credential)
             if twin_is_active:  # the second unit with the same address cannot join a network
                 status, error = "failed", "NETWORK_AUTH_FAILED"
-                self._examples[reuse.fault_id] = unit.serial
+                self._examples.setdefault(reuse.fault_id, (unit.serial, at.date()))
         elif self.rng.random() < 0.003:
             status, error = "failed", "SETUP_TIMEOUT"
         build = next((e.software_build for e in unit.events if e.software_build), None)

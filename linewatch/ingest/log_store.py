@@ -1,5 +1,6 @@
 """Station log files: raw text in object storage, one searchable document per line in OpenSearch."""
 
+import logging
 from collections.abc import Iterator
 from typing import Any
 
@@ -28,6 +29,7 @@ MAPPING = {
 
 
 def search_client() -> OpenSearch:
+    logging.getLogger("opensearch").setLevel(logging.ERROR)
     return OpenSearch(config.OPENSEARCH_URL, timeout=30)
 
 

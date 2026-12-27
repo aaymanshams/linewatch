@@ -91,3 +91,16 @@ selectivity as if they were independent. It expected 6 rows, got 1.2 million, an
 (estimated 6 rows, actual 1,191,199).
 
 **Fix:** Join on `unit_id` only.
+
+## 9. Customers complained about units that had not been switched on yet
+
+**What went wrong:** All tickets were dated one or two days after the fault. For shared network
+credentials that made no sense: a customer reported "can't connect" the day after the unit was
+built, while its first activation was days later. The investigator found no failed activation,
+because there was none yet.
+
+**How it was caught:** The first eval run on the dev tickets. One of 50 was missed, and reading that
+ticket showed the data was wrong, not the investigator.
+
+**Fix:** Customer tickets now arrive 5 to 9 days later, and tickets about a shared credential are
+dated after the first failed activation. The fix was made before the held-out set was ever scored.

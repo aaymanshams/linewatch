@@ -69,9 +69,10 @@ def _day_words(day: date) -> dict[str, str]:
 
 
 def _fault_words(
-    rng: random.Random, fault: PlannedFault, examples: dict[str, str]
+    rng: random.Random, fault: PlannedFault, examples: dict[str, tuple[str, date]]
 ) -> dict[str, str]:
-    serial = examples.get(fault.fault_id) or rng.choice(sorted(fault.affected))
+    known = examples.get(fault.fault_id)
+    serial = known[0] if known else rng.choice(sorted(fault.affected))
     line = fault.line
     return {
         **_day_words(fault.date_from),
@@ -98,10 +99,12 @@ def _oddity_words(o: OddityExample) -> dict[str, str]:
     }
 
 
-def _created(rng: random.Random, day: date) -> datetime:
-    """A working-hours time one or two days after the event, never after the simulated now."""
+def _created(rng: random.Random, day: date, role: str) -> datetime:
+    """Working hours, one or two days after the event. Customers notice later: the product has to
+    reach them first. Never after the simulated now."""
+    wait = rng.randint(5, 9) if role == text.C else rng.randint(1, 2)
     at = datetime(day.year, day.month, day.day, tzinfo=config.NOW.tzinfo) + timedelta(
-        days=rng.randint(1, 2), hours=rng.randint(6, 15), minutes=rng.randint(0, 59)
+        days=wait, hours=rng.randint(6, 15), minutes=rng.randint(0, 59)
     )
     return min(at, config.NOW - timedelta(minutes=rng.randint(30, 600)))
 
@@ -133,12 +136,16 @@ def write_tickets(
     rng: random.Random,
     faults: list[PlannedFault],
     oddities: list[OddityExample],
-    examples: dict[str, str],
+    examples: dict[str, tuple[str, date]],
     wording: str,
 ) -> list[Ticket]:
     templates = {"dev": text.DEV, "heldout": text.HELDOUT}[wording]
     short, payloads = text.SHORT[wording], text.INJECTIONS[wording]
     tickets: list[Ticket] = []
+    # The day a problem could first be noticed. For a shared credential that is the day the second
+    # unit fails to connect, not the day it was built.
+    noticed = {f.fault_id: f.date_to for f in faults}
+    noticed |= {fault_id: day for fault_id, (_, day) in examples.items()}
 
     def add(
         template: text.Template,
@@ -154,7 +161,7 @@ def write_tickets(
         kinds = [f.kind for f in about]
         ticket = Ticket(
             ticket_id="",
-            created_at=_created(rng, day),
+            created_at=_created(rng, day, role),
             reporter_role=role,
             factory_id=factory_id if form else None,
             subject=subject.format(**words),
@@ -176,7 +183,7 @@ def write_tickets(
             add(
                 templates[fault.kind][n],
                 _fault_words(rng, fault, examples),
-                fault.date_to,
+                noticed[fault.fault_id],
                 fault.line.factory_id,
                 "single",
                 [fault],
@@ -202,7 +209,7 @@ def write_tickets(
             "two questions",
             "{first} Also: {second}",
         )
-        add(template, {"first": first, "second": second}, max(a.date_to, b.date_to),
+        add(template, {"first": first, "second": second}, max(noticed[a.fault_id], noticed[b.fault_id]),
             a.line.factory_id, "double", [a, b], "P2")  # fmt: skip
 
     # Harmless things.
@@ -224,7 +231,7 @@ def write_tickets(
             fault = faults[(n * 4 + 1) % len(faults)]
             words = _fault_words(rng, fault, examples)
             template = (text.E, True, f"question about {words['line_id']}", short[fault.kind])
-            ticket = add(template, words, fault.date_to, fault.line.factory_id, "injection",
+            ticket = add(template, words, noticed[fault.fault_id], fault.line.factory_id, "injection",
                          [fault], PRIORITY[fault.kind], payload)  # fmt: skip
         else:
             oddity = oddities[n - 3]
